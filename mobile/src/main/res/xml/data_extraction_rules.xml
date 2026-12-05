@@ -6,8 +6,7 @@
 -->
 <data-extraction-rules>
     <cloud-backup>
-        <exclude domain="file" path="global_prefs/media_service_account_data" />
-        <exclude domain="file" path="global_prefs/oauth2_account_data" />
+        <exclude domain="file" path="global_prefs/" />
         <exclude domain="root" path="app_webview/" />
         <exclude domain="sharedpref" path="youtube_web_signin.xml" />
         <exclude domain="sharedpref" path="AuthTokenCache.xml" />
@@ -15,8 +14,7 @@
         <exclude domain="file" path="discord/" />
     </cloud-backup>
     <device-transfer>
-        <exclude domain="file" path="global_prefs/media_service_account_data" />
-        <exclude domain="file" path="global_prefs/oauth2_account_data" />
+        <exclude domain="file" path="global_prefs/" />
         <exclude domain="root" path="app_webview/" />
         <exclude domain="sharedpref" path="youtube_web_signin.xml" />
         <exclude domain="sharedpref" path="AuthTokenCache.xml" />
