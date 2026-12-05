@@ -107,9 +107,10 @@
          player re-colours its watch page in place so the video never stops. -->
     <application
         android:name="com.newtube.mobile.MobileMainApplication"
-        android:banner="@drawable/meetube_tv_banner"
+        android:banner="@drawable/ic_tanzeelat_mark"
         android:theme="@style/Theme.NewTube"
-        android:icon="@drawable/ic_meetube_mark_default"
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_tanzeelat_mark"
         tools:replace="android:name,android:theme,android:icon">
 
         <!-- TV autostart (boot, screen on, charger, shutdown...) for the remote control service,
