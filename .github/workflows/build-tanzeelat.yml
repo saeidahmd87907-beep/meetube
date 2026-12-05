@@ -1,0 +1,56 @@
+name: Build Tanzeelat APK
+
+on:
+  push:
+    branches:
+      - work/tanzeelat-arabic-branding
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :mobile:assembleStmobileDebug
+
+      - name: Run unit tests
+        run: |
+          ./gradlew --no-daemon :mobile:testStmobileDebugUnitTest :common:testDebugUnitTest
+
+      - name: Prepare Tanzeelat APK
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          apk="$(find mobile/build/outputs/renamed_apks/stmobileDebug -maxdepth 1 -type f -name '*universal.apk' -print -quit)"
+          test -n "$apk"
+          cp "$apk" dist/Tanzeelat.apk
+          ls -lh dist/Tanzeelat.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tanzeelat-APK
+          path: dist/Tanzeelat.apk
+          if-no-files-found: error
+          retention-days: 14
