@@ -321,10 +321,7 @@ public final class SettingsPages {
         Context context = parent.getContext();
         android.view.View card = android.view.LayoutInflater.from(context)
                 .inflate(R.layout.item_mobile_about_header, parent, false);
-        android.view.View.OnClickListener profile = v -> Utils.openLinkExt(context, context.getString(R.string.mobile_about_dev_url));
-        for (int id : new int[] {R.id.about_avatar, R.id.about_name, R.id.about_handle}) {
-            card.findViewById(id).setOnClickListener(profile);
-        }
+        card.findViewById(R.id.about_handle).setVisibility(android.view.View.GONE);
         card.findViewById(R.id.about_avatar).setContentDescription(context.getString(R.string.mobile_about_made_by,
                 context.getString(R.string.mobile_about_dev_name)));
         card.findViewById(R.id.about_coffee).setVisibility(android.view.View.GONE);
