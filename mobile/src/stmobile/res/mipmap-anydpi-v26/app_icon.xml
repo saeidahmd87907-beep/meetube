@@ -2,6 +2,6 @@
 <!-- MEETUBE(app icon): the default launcher icon, Classic (Default): the red heart with a white play triangle; overrides @mipmap/app_icon for stmobile. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/icon_bg_black" />
-    <foreground android:drawable="@drawable/ic_launcher_default" />
+    <foreground android:drawable="@drawable/ic_tanzeelat_mark" />
     <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
 </adaptive-icon>
