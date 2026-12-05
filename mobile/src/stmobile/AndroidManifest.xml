@@ -140,7 +140,7 @@
             android:name="com.newtube.mobile.icon.Default"
             android:enabled="true"
             android:exported="true"
-            android:icon="@mipmap/app_icon"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -154,7 +154,7 @@
             android:name="com.newtube.mobile.icon.Classic"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_classic"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -168,7 +168,7 @@
             android:name="com.newtube.mobile.icon.Fantasy"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_fantasy"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -182,7 +182,7 @@
             android:name="com.newtube.mobile.icon.GlassHeart"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_glass_heart"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -196,7 +196,7 @@
             android:name="com.newtube.mobile.icon.Ruby"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_ruby"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -210,7 +210,7 @@
             android:name="com.newtube.mobile.icon.Play"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_play"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -224,7 +224,7 @@
             android:name="com.newtube.mobile.icon.PlayDark"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_play_dark"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -238,7 +238,7 @@
             android:name="com.newtube.mobile.icon.Blaze"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_blaze"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -253,7 +253,7 @@
             android:name="com.newtube.mobile.icon.DefaultWhite"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_white"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -266,7 +266,7 @@
             android:name="com.newtube.mobile.icon.DefaultRed"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_red"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -279,7 +279,7 @@
             android:name="com.newtube.mobile.icon.DefaultGlass"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_glass"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -292,7 +292,7 @@
             android:name="com.newtube.mobile.icon.ClassicWhite"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_classic_white"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -305,7 +305,7 @@
             android:name="com.newtube.mobile.icon.ClassicRed"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_classic_red"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -318,7 +318,7 @@
             android:name="com.newtube.mobile.icon.ClassicGlass"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_classic_glass"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -331,7 +331,7 @@
             android:name="com.newtube.mobile.icon.FantasyWhite"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_fantasy_white"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -344,7 +344,7 @@
             android:name="com.newtube.mobile.icon.FantasyRed"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_fantasy_red"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -357,7 +357,7 @@
             android:name="com.newtube.mobile.icon.FantasyGlass"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_fantasy_glass"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -370,7 +370,7 @@
             android:name="com.newtube.mobile.icon.GlassHeartWhite"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_glass_heart_white"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -383,7 +383,7 @@
             android:name="com.newtube.mobile.icon.GlassHeartRed"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_glass_heart_red"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -396,7 +396,7 @@
             android:name="com.newtube.mobile.icon.GlassHeartGlass"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_glass_heart_glass"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -409,7 +409,7 @@
             android:name="com.newtube.mobile.icon.RubyWhite"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_ruby_white"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -422,7 +422,7 @@
             android:name="com.newtube.mobile.icon.RubyRed"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_ruby_red"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -435,7 +435,7 @@
             android:name="com.newtube.mobile.icon.RubyGlass"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_ruby_glass"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -448,7 +448,7 @@
             android:name="com.newtube.mobile.icon.PlayWhite"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_play_white"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -461,7 +461,7 @@
             android:name="com.newtube.mobile.icon.PlayRed"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_play_red"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -474,7 +474,7 @@
             android:name="com.newtube.mobile.icon.PlayGlass"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_play_glass"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -487,7 +487,7 @@
             android:name="com.newtube.mobile.icon.PlayDarkWhite"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_play_dark_white"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -500,7 +500,7 @@
             android:name="com.newtube.mobile.icon.PlayDarkRed"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_play_dark_red"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -513,7 +513,7 @@
             android:name="com.newtube.mobile.icon.PlayDarkGlass"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_play_dark_glass"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -526,7 +526,7 @@
             android:name="com.newtube.mobile.icon.BlazeWhite"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_blaze_white"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -539,7 +539,7 @@
             android:name="com.newtube.mobile.icon.BlazeRed"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_blaze_red"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -552,7 +552,7 @@
             android:name="com.newtube.mobile.icon.BlazeGlass"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_blaze_glass"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -565,7 +565,7 @@
             android:name="com.newtube.mobile.icon.Chrome"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_chrome"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -578,7 +578,7 @@
             android:name="com.newtube.mobile.icon.RedCrt"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_red_crt"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -591,7 +591,7 @@
             android:name="com.newtube.mobile.icon.PixelPlay"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_pixel_play"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -604,7 +604,7 @@
             android:name="com.newtube.mobile.icon.StarryNight"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_starry_night"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -617,7 +617,7 @@
             android:name="com.newtube.mobile.icon.ViceCity"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/app_icon_gta_vi"
+            android:icon="@drawable/ic_tanzeelat_mark"
             android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
