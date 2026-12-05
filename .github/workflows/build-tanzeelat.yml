@@ -32,7 +32,7 @@ jobs:
       - name: Build debug APK
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :mobile:assembleStmobileDebug
+          ./gradlew --no-daemon -PdisableInAppUpdates :mobile:assembleStmobileDebug
 
       - name: Prepare Tanzeelat APK
         run: |
