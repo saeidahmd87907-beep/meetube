@@ -34,10 +34,6 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon :mobile:assembleStmobileDebug
 
-      - name: Run unit tests
-        run: |
-          ./gradlew --no-daemon :mobile:testStmobileDebugUnitTest :common:testDebugUnitTest
-
       - name: Prepare Tanzeelat APK
         run: |
           set -euo pipefail
@@ -47,6 +43,8 @@ jobs:
           cp "$apk" dist/Tanzeelat.apk
           ls -lh dist/Tanzeelat.apk
 
+      # Publish the successfully built APK before tests. A temporary Maven 429 must not
+      # discard a valid build artifact; the workflow still reports failure if tests fail.
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -54,3 +52,17 @@ jobs:
           path: dist/Tanzeelat.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Run unit tests (retry transient repository throttling)
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            echo "Unit test attempt $attempt/3"
+            if ./gradlew --no-daemon --refresh-dependencies :mobile:testStmobileDebugUnitTest :common:testDebugUnitTest; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              sleep $((attempt * 30))
+            fi
+          done
+          exit 1
