@@ -282,7 +282,6 @@ public final class SettingsPages {
         rows.add(icon(R.drawable.ic_about_gavel, SettingsRow.action(context.getString(R.string.about_license),
                 context.getString(R.string.about_license_name),
                 page -> Utils.openLinkExt(page.requireContext(), context.getString(R.string.about_license_url)))));
-        rows.add(SettingsRow.custom(context.getString(R.string.mobile_about_tv_title), SettingsPages::tvTeaser));
 
         return new Page(context.getString(R.string.about_app, context.getString(R.string.app_name)), rows);
     }
@@ -328,7 +327,8 @@ public final class SettingsPages {
         }
         card.findViewById(R.id.about_avatar).setContentDescription(context.getString(R.string.mobile_about_made_by,
                 context.getString(R.string.mobile_about_dev_name)));
-        card.findViewById(R.id.about_coffee).setOnClickListener(v -> CoffeeSheet.show(context));
+        card.findViewById(R.id.about_coffee).setVisibility(android.view.View.GONE);
+        card.findViewById(R.id.about_terminal_box).setVisibility(android.view.View.GONE);
         card.findViewById(R.id.about_star).setOnClickListener(v -> AboutShareRows.star(context));
         card.findViewById(R.id.about_share).setOnClickListener(v -> AboutShareRows.share(context));
         card.findViewById(R.id.about_log).setOnClickListener(v -> DiagnosticLog.share(context));
