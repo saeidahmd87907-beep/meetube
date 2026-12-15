@@ -627,16 +627,21 @@ public class MobileBrowseActivity extends MobileActivity
             loadSubsChannels();
         }
         if (mCurrentSectionId == MediaGroup.TYPE_SHORTS) {
-            // Re-selecting Shorts explicitly requests a fresh page, bypassing the section TTL.
-            mShortsLaunchPending = true;
-            mShortsLaunchPages = 0;
-            mShortsEmptyPages = 0;
+            // A tab refresh opens a Short after loading. A player refresh is deliberately
+            // background-only: keep the current Short on screen and switch it in-place on response.
+            boolean fromPlayer = mShortsRefreshFromPlayer;
+            if (!fromPlayer) {
+                mShortsLaunchPending = true;
+                mShortsLaunchPages = 0;
+                mShortsEmptyPages = 0;
+            }
             View loading = findViewById(R.id.mobile_shorts_loading);
-            if (loading != null) loading.setVisibility(View.VISIBLE);
+            if (loading != null) loading.setVisibility(fromPlayer ? View.GONE : View.VISIBLE);
             if (mPresenter != null) {
                 mPresenter.refresh(false);
             } else {
                 mShortsLaunchPending = false;
+                mShortsRefreshFromPlayer = false;
                 if (loading != null) loading.setVisibility(View.GONE);
             }
             return;
@@ -4553,10 +4558,13 @@ public class MobileBrowseActivity extends MobileActivity
     /** MEETUBE(search nav): the open Browse, whose tabs another screen's bar copies. */
     private static java.lang.ref.WeakReference<MobileBrowseActivity> sLive = new java.lang.ref.WeakReference<>(null);
     private static final String EXTRA_NAV_TAB = "meetube_nav_tab";
+    /** True while a refresh was requested from the live Shorts player, not from the tab itself. */
+    private boolean mShortsRefreshFromPlayer;
 
     /**
-     * Called by the Shorts player refresh button. Refresh the underlying Shorts section; its
-     * existing launch pipeline opens the first fresh result after the current player closes.
+     * Called by the live Shorts player. Refresh the hidden feed in the background; do not
+     * launch another Activity or clear the current player's surface. The first fresh result
+     * is handed directly to the existing player when the feed callback arrives.
      */
     public static boolean refreshShortsFeedFromPlayer() {
         MobileBrowseActivity browse = sLive.get();
@@ -4568,6 +4576,7 @@ public class MobileBrowseActivity extends MobileActivity
                     || browse.mCurrentSectionId != MediaGroup.TYPE_SHORTS || browse.mYouShowing) {
                 return;
             }
+            browse.mShortsRefreshFromPlayer = true;
             browse.refreshFeed();
         });
         return true;
@@ -5015,6 +5024,19 @@ public class MobileBrowseActivity extends MobileActivity
             submitFeed(staleSwap);
             checkFeedRunway();
             maybeLaunchShorts();
+
+            // Player-originated refresh: replace the current Short only after fresh feed data
+            // has arrived. Until this point the existing player keeps rendering uninterrupted.
+            if (mShortsRefreshFromPlayer && mCurrentSectionId == MediaGroup.TYPE_SHORTS) {
+                for (Video candidate : mCurrentVideos) {
+                    if (isFreshShort(candidate)) {
+                        mShortsRefreshFromPlayer = false;
+                        com.newtube.mobile.ui.playback.MobilePlaybackActivity
+                                .playRefreshedShortFromBrowse(candidate);
+                        break;
+                    }
+                }
+            }
 
             if (isDownloadsSectionShowing()) {
                 // Local cards carry their file and registry entry - not something a persisted
