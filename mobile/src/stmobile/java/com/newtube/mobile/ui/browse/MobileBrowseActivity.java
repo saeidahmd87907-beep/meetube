@@ -4568,11 +4568,7 @@ public class MobileBrowseActivity extends MobileActivity
      */
     public static boolean refreshShortsFeedFromPlayer() {
         MobileBrowseActivity browse = sLive.get();
-        // Only claim the refresh was handled when this Browse instance still owns the Shorts feed.
-        // The caller falls back to advancing the player when Browse is unavailable or no longer
-        // owns the Shorts section, instead of silently swallowing the refresh tap.
-        if (browse == null || browse.isFinishing() || browse.isDestroyed()
-                || browse.mCurrentSectionId != MediaGroup.TYPE_SHORTS || browse.mYouShowing) {
+        if (browse == null || browse.isFinishing() || browse.isDestroyed()) {
             return false;
         }
         browse.runOnUiThread(() -> {
