@@ -1705,6 +1705,13 @@ public class MobileBrowseActivity extends MobileActivity
                 onNavItemChosen(item.getItemId());
                 return;
             }
+            // Shorts is a full-screen feed, not the regular content grid. Re-tapping its
+            // selected bottom-navigation button must explicitly request a fresh Shorts batch.
+            if (item.getItemId() == toMenuItemId(MediaGroup.TYPE_SHORTS)
+                    && mCurrentSectionId == MediaGroup.TYPE_SHORTS && !mYouShowing) {
+                refreshFeed();
+                return;
+            }
             if (item.getItemId() != YOU_ITEM_ID && mContentGrid != null
                     && mContentGrid.getVisibility() == View.VISIBLE && mContentGrid.canScrollVertically(-1)) {
                 smoothScrollGridToTop();
