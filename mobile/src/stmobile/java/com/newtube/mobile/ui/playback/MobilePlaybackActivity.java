@@ -1,5 +1,7 @@
 package com.newtube.mobile.ui.playback;
 
+import com.newtube.mobile.ui.browse.MobileBrowseActivity;
+
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
