@@ -9,6 +9,10 @@ on:
       - work/tanzeelat-arabic-branding
   workflow_dispatch:
 
+concurrency:
+  group: tanzeelat-apk-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
