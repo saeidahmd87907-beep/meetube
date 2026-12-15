@@ -1039,7 +1039,6 @@ public class MobileBrowseActivity extends MobileActivity
                 refreshFeed();
             }
         });
-        name.setContentDescription(getString(R.string.mobile_playlist_filter_shorts));
         name.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 21);
         name.setTypeface(android.graphics.Typeface.create("sans-serif-condensed", android.graphics.Typeface.BOLD));
         name.setLetterSpacing(-0.02f);
