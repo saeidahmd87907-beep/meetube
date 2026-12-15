@@ -964,6 +964,20 @@ public class MobilePlaybackActivity extends MobileActivity
                 && !player.isInPipModeNow();
     }
 
+    /** Switch the live Shorts player to a newly fetched feed item without closing its window. */
+    public static void playRefreshedShortFromBrowse(Video video) {
+        MobilePlaybackActivity player = sCurrent.get();
+        if (video == null || player == null || player.isFinishing() || player.isDestroyed()
+                || !player.isShortsMode()) {
+            return;
+        }
+        player.runOnUiThread(() -> {
+            if (!player.isFinishing() && !player.isDestroyed() && player.isShortsMode()) {
+                player.onRelatedClicked(video);
+            }
+        });
+    }
+
     /** Sent behind Home by the PiP headphones, still playing in its own task: the app's reopen brings it back. */
     boolean isAudioFromPip() {
         return mPipToAudio && !isFinishing() && !isDestroyed();
@@ -1387,10 +1401,9 @@ public class MobilePlaybackActivity extends MobileActivity
 
             @Override
             public void refreshShortsFeed() {
-                if (MobileBrowseActivity.refreshShortsFeedFromPlayer()) {
-                    finish();
-                    overridePendingTransition(0, 0);
-                } else if (mPresenter != null) {
+                // Keep the current Short visible and playing while Browse fetches a fresh page.
+                // The Browse screen switches this same player to the first fresh result when ready.
+                if (!MobileBrowseActivity.refreshShortsFeedFromPlayer() && mPresenter != null) {
                     mPresenter.onNextClicked();
                 }
             }
