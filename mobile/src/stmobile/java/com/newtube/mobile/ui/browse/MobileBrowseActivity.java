@@ -4564,7 +4564,7 @@ public class MobileBrowseActivity extends MobileActivity
     /**
      * Called by the live Shorts player. Refresh the hidden feed in the background; do not
      * launch another Activity or clear the current player's surface. The first fresh result
-     * is handed directly to the existing player when the feed callback arrives.
+     * is handed directly to the existing player as soon as the feed callback arrives.
      */
     public static boolean refreshShortsFeedFromPlayer() {
         MobileBrowseActivity browse = sLive.get();
