@@ -1034,11 +1034,6 @@ public class MobileBrowseActivity extends MobileActivity
         mark.getLayoutParams().width = Math.round(28 * density);
         mark.getLayoutParams().height = Math.round(28 * density);
         TextView name = findViewById(R.id.mobile_title_bar);
-        name.setOnClickListener(v -> {
-            if (!mYouShowing && mCurrentSectionId == MediaGroup.TYPE_SHORTS) {
-                refreshFeed();
-            }
-        });
         name.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 21);
         name.setTypeface(android.graphics.Typeface.create("sans-serif-condensed", android.graphics.Typeface.BOLD));
         name.setLetterSpacing(-0.02f);
@@ -2593,9 +2588,6 @@ public class MobileBrowseActivity extends MobileActivity
         boolean subScreen = mSectionFromYou && !mYouShowing
                 && mBottomNav.getMenu().findItem(toMenuItemId(mCurrentSectionId)) == null;
         mTopBar.show(subScreen, mYouShowing ? getString(R.string.mobile_nav_you) : getCurrentSectionTitle());
-        if (!mYouShowing && mCurrentSectionId == MediaGroup.TYPE_SHORTS) {
-            mTopBar.showShorts(getString(R.string.mobile_settings_buttons_tab_shorts));
-        }
         updateChipRow();
     }
 
@@ -4561,6 +4553,25 @@ public class MobileBrowseActivity extends MobileActivity
     /** MEETUBE(search nav): the open Browse, whose tabs another screen's bar copies. */
     private static java.lang.ref.WeakReference<MobileBrowseActivity> sLive = new java.lang.ref.WeakReference<>(null);
     private static final String EXTRA_NAV_TAB = "meetube_nav_tab";
+
+    /**
+     * Called by the Shorts player refresh button. Refresh the underlying Shorts section; its
+     * existing launch pipeline opens the first fresh result after the current player closes.
+     */
+    public static boolean refreshShortsFeedFromPlayer() {
+        MobileBrowseActivity browse = sLive.get();
+        if (browse == null || browse.isFinishing() || browse.isDestroyed()) {
+            return false;
+        }
+        browse.runOnUiThread(() -> {
+            if (browse.isFinishing() || browse.isDestroyed()
+                    || browse.mCurrentSectionId != MediaGroup.TYPE_SHORTS || browse.mYouShowing) {
+                return;
+            }
+            browse.refreshFeed();
+        });
+        return true;
+    }
 
     /**
      * MEETUBE(search nav): fills {@code bar} with Browse's tabs (Search lit) and wires a tap on one
