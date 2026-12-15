@@ -2593,6 +2593,9 @@ public class MobileBrowseActivity extends MobileActivity
         boolean subScreen = mSectionFromYou && !mYouShowing
                 && mBottomNav.getMenu().findItem(toMenuItemId(mCurrentSectionId)) == null;
         mTopBar.show(subScreen, mYouShowing ? getString(R.string.mobile_nav_you) : getCurrentSectionTitle());
+        if (!mYouShowing && mCurrentSectionId == MediaGroup.TYPE_SHORTS) {
+            mTopBar.showShorts(getString(R.string.mobile_settings_buttons_tab_shorts));
+        }
         updateChipRow();
     }
 
