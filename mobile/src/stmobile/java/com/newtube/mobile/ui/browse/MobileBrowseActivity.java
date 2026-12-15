@@ -3489,9 +3489,6 @@ public class MobileBrowseActivity extends MobileActivity
             mAdapter.submitList(null);
             submitGrid();
             mContentGrid.scrollToPosition(0);
-        } else if (item.id >= HOME_CHIP_ID) { // MEETUBE(issue #79): a personal chip
-            mStrip.select(item.id);
-            loadHomeChip((Video) item.data);
         } else if (mHomeChip != null && item.id == mCurrentSectionId) {
             // the section's own chip from a personal one: its feed again, from its snapshot while the presenter refreshes
             clearSubsChannel();
