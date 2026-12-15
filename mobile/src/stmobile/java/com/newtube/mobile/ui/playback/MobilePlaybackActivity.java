@@ -7321,9 +7321,6 @@ public class MobilePlaybackActivity extends MobileActivity
 
     /** MEETUBE(shorts): the paged-away short's last frame, over the video while the next one opens. */
     private ImageView mShortFreeze;
-    /** Refresh/selection freeze: keep the outgoing Short visible until this open's frame is on the texture. */
-    private boolean mShortRefreshFreezeAwaitFrame;
-    private long mShortRefreshFreezeArmedMs;
 
     /**
      * MEETUBE(shorts): a swipe opens the next short as the finger lifts, while the old one is still
@@ -7394,14 +7391,6 @@ public class MobilePlaybackActivity extends MobileActivity
         @Override
         public void onSurfaceTextureUpdated(SurfaceTexture texture) {
             mLastTextureFrameRealtimeMs = android.os.SystemClock.elapsedRealtime();
-            // A refresh freeze is lifted only after this open's own first frame reached the
-            // persistent texture; a queued frame from the outgoing Short must never uncover black.
-            if (mShortRefreshFreezeAwaitFrame && mExoPlayerController != null
-                    && firstFrameOnTexture(mExoPlayerController.getOpenFirstFrameRealtimeMs(),
-                    mShortRefreshFreezeArmedMs, mLastTextureFrameRealtimeMs)) {
-                mShortRefreshFreezeAwaitFrame = false;
-                setShortFreeze(false);
-            }
             // NEWTUBE(still-lift): this open's first frame reached the texture before READY.
             if (maybeLiftStillAtFrame()) {
                 return;
@@ -13379,15 +13368,6 @@ public class MobilePlaybackActivity extends MobileActivity
             mTouchPrefetchVideoId = null;
         }
         if (mPresenter != null && video != null) {
-            // MEETUBE(shorts refresh): the feed refresh hands the new item to this same player.
-            // Cover the outgoing frame before loadVideo resets Media3; uncover only when the
-            // new open's first frame is actually latched by the persistent TextureView.
-            if (isShortsMode() && !Helpers.equals(video.videoId, currentVideoId())) {
-                mShortRefreshFreezeArmedMs = android.os.SystemClock.elapsedRealtime();
-                setShortFreeze(true);
-                mShortRefreshFreezeAwaitFrame = mShortFreeze != null
-                        && mShortFreeze.getVisibility() == View.VISIBLE;
-            }
             // Loads + plays the tapped video in this same player (VideoLoaderController.openVideoInt).
             mPresenter.onSuggestionItemClicked(video);
         }
