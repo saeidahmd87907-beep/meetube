@@ -58,19 +58,6 @@ final class BrowseTopBar {
      * A tab shows the brand; a sub-screen shows the back arrow and {@code title} (the app name if
      * the section came without one - the arrow is what matters).
      */
-    /** Shorts is a primary tab: show its title in the top pill without showing a back arrow. */
-    void showShorts(CharSequence title) {
-        mSubScreen = false;
-        mSubTitle = title;
-        mBack.setVisibility(View.GONE);
-        mMark.setVisibility(View.GONE);
-        mTitle.setText(title);
-        mTitle.setVisibility(View.VISIBLE);
-        ViewGroup parent = (ViewGroup) mMark.getParent();
-        float density = mMark.getResources().getDisplayMetrics().density;
-        parent.setPaddingRelative(Math.round(14 * density), 0, Math.round(16 * density), 0);
-    }
-
     void show(boolean subScreen, CharSequence title) {
         mSubScreen = subScreen;
         mSubTitle = title;
