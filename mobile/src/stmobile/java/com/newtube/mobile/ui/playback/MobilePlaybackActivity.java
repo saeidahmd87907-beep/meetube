@@ -13382,7 +13382,7 @@ public class MobilePlaybackActivity extends MobileActivity
             // MEETUBE(shorts refresh): the feed refresh hands the new item to this same player.
             // Cover the outgoing frame before loadVideo resets Media3; uncover only when the
             // new open's first frame is actually latched by the persistent TextureView.
-            if (isShortsMode() && !Helpers.equals(video.videoId, getVideoId())) {
+            if (isShortsMode() && !Helpers.equals(video.videoId, currentVideoId())) {
                 mShortRefreshFreezeArmedMs = android.os.SystemClock.elapsedRealtime();
                 setShortFreeze(true);
                 mShortRefreshFreezeAwaitFrame = mShortFreeze != null
