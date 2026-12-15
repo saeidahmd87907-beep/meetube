@@ -1382,6 +1382,16 @@ public class MobilePlaybackActivity extends MobileActivity
                 com.liskovsoft.smartyoutubetv2.common.app.presenters.SearchPresenter
                         .instance(MobilePlaybackActivity.this).startSearch(null);
             }
+
+            @Override
+            public void refreshShortsFeed() {
+                if (MobileBrowseActivity.refreshShortsFeedFromPlayer()) {
+                    finish();
+                    overridePendingTransition(0, 0);
+                } else if (mPresenter != null) {
+                    mPresenter.onNextClicked();
+                }
+            }
         }, shortsWatchViews());
         mWatchCommentsCount = findViewById(R.id.mobile_watch_comments_count);
         mCommentTeaser = findViewById(R.id.mobile_watch_comment_teaser);
