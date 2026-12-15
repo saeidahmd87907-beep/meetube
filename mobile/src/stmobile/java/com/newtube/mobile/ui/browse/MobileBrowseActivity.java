@@ -231,18 +231,8 @@ public class MobileBrowseActivity extends MobileActivity
      * also Home narrowed to one of its personal chips ({@link #mHomeChip}).
      */
     @Nullable private Video mSubsChannel;
-    /**
-     * MEETUBE(issue #79): Home's personal chips, the channels the account watches most (its watch
-     * history). YouTube's own Home chips are WEB-only, and WEB refuses the TV sign-in (400, as does
-     * every non-TV client), so they are built here. Empty = none yet, null = ask.
-     */
-    @Nullable private List<Video> mHomeChips;
-    /** The personal chip whose channel feed is on Home now (the channel filter's feed). */
+    /** Optional channel filter state, kept separate from the stable Home topic strip. */
     @Nullable private Video mHomeChip;
-    @Nullable private io.reactivex.rxjava3.disposables.Disposable mHomeChipsAction;
-    /** Personal chips' strip ids, clear of the section ids the topic chips use. */
-    private static final long HOME_CHIP_ID = 1_000_000;
-    private static final int HOME_CHIPS_MAX = 10;
     /**
      * MEETUBE(issue #336): another account's chips and history row stayed until the tab was left.
      * Fires on the main thread after FeedCache.clear(), from the You sheet and Settings alike.
@@ -251,10 +241,8 @@ public class MobileBrowseActivity extends MobileActivity
 
     private void onAccountSwitched() {
         updateAccountRow();
-        mHomeChips = null;
-        loadHomeChips();
         if (mHomeChip == null && isHomeChip(mCurrentSectionId) && !mYouShowing) {
-            updateStrip(); // drop the old chips now, not when the new ones land
+            updateStrip();
         }
         showYouHistory(null);
         if (mYouShowing) {
@@ -638,10 +626,20 @@ public class MobileBrowseActivity extends MobileActivity
             com.liskovsoft.sharedutils.rx.RxHelper.disposeActions(mSubsChannelsAction);
             loadSubsChannels();
         }
-        if (isHomeChip(mCurrentSectionId) && mHomeChip == null) {
-            // MEETUBE(issue #79): the chips follow the watch history - asked again, the ones shown
-            // staying until it answers (dropped and rebuilt, the strip jumped twice per refresh)
-            loadHomeChips();
+        if (mCurrentSectionId == MediaGroup.TYPE_SHORTS) {
+            // Re-selecting Shorts explicitly requests a fresh page, bypassing the section TTL.
+            mShortsLaunchPending = true;
+            mShortsLaunchPages = 0;
+            mShortsEmptyPages = 0;
+            View loading = findViewById(R.id.mobile_shorts_loading);
+            if (loading != null) loading.setVisibility(View.VISIBLE);
+            if (mPresenter != null) {
+                mPresenter.refresh(false);
+            } else {
+                mShortsLaunchPending = false;
+                if (loading != null) loading.setVisibility(View.GONE);
+            }
+            return;
         }
         if (mHomeChip != null) {
             loadHomeChip(mHomeChip);
@@ -1036,6 +1034,11 @@ public class MobileBrowseActivity extends MobileActivity
         mark.getLayoutParams().width = Math.round(28 * density);
         mark.getLayoutParams().height = Math.round(28 * density);
         TextView name = findViewById(R.id.mobile_title_bar);
+        name.setOnClickListener(v -> {
+            if (!mYouShowing && mCurrentSectionId == MediaGroup.TYPE_SHORTS) {
+                refreshFeed();
+            }
+        });
         name.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 21);
         name.setTypeface(android.graphics.Typeface.create("sans-serif-condensed", android.graphics.Typeface.BOLD));
         name.setLetterSpacing(-0.02f);
@@ -1705,6 +1708,13 @@ public class MobileBrowseActivity extends MobileActivity
                     : !mYouShowing && item.getItemId() == toMenuItemId(mCurrentSectionId);
             if (!onItsPage) {
                 onNavItemChosen(item.getItemId());
+                return;
+            }
+            // Shorts is a full-screen feed, not the regular content grid. Re-tapping its
+            // selected bottom-navigation button must explicitly request a fresh Shorts batch.
+            if (item.getItemId() == toMenuItemId(MediaGroup.TYPE_SHORTS)
+                    && mCurrentSectionId == MediaGroup.TYPE_SHORTS && !mYouShowing) {
+                refreshFeed();
                 return;
             }
             if (item.getItemId() != YOU_ITEM_ID && mContentGrid != null
@@ -2583,28 +2593,10 @@ public class MobileBrowseActivity extends MobileActivity
         boolean subScreen = mSectionFromYou && !mYouShowing
                 && mBottomNav.getMenu().findItem(toMenuItemId(mCurrentSectionId)) == null;
         mTopBar.show(subScreen, mYouShowing ? getString(R.string.mobile_nav_you) : getCurrentSectionTitle());
-        updateChipRow();
-        syncMeeTuneHint();
-    }
-
-    /**
-     * MEETUNE: "Tap the icon to switch to MeeTune" under the brand pill, on Home's own screen only,
-     * until its X closes it or the user first switches to MeeTune. It rides with the pill.
-     */
-    private void syncMeeTuneHint() {
-        View hint = findViewById(R.id.mobile_meetune_hint);
-        View brand = findViewById(R.id.mobile_brand_glass);
-        boolean show = hint != null && brand != null && com.newtube.mobile.ui.meetune.MeeTune.homeHint(this)
-                && !mYouShowing && mCurrentSectionId == MediaGroup.TYPE_HOME
-                && findViewById(R.id.mobile_title_back).getVisibility() != View.VISIBLE;
-        if (hint == null) return;
-        if (!show) {
-            hint.setVisibility(View.GONE);
-            return;
+        if (!mYouShowing && mCurrentSectionId == MediaGroup.TYPE_SHORTS) {
+            mTopBar.showShorts(getString(R.string.mobile_settings_buttons_tab_shorts));
         }
-        com.newtube.mobile.ui.meetune.MeeTune.showSwitchHint(this, hint, brand, findViewById(R.id.mobile_blur_target),
-                R.id.mobile_meetune_hint_close, () -> com.newtube.mobile.ui.meetune.MeeTune.open(this),
-                () -> com.newtube.mobile.ui.meetune.MeeTune.closeHomeHint(this));
+        updateChipRow();
     }
 
     /** MEETUBE(you page): Subscriptions and Downloads stay in Library while on the bottom bar too. */
@@ -3001,7 +2993,6 @@ public class MobileBrowseActivity extends MobileActivity
         mCurrentSectionId = sectionId;
         showNav();
         updateStrip();
-        syncMeeTuneHint();
         applyVideoLayout();
         paintCachedSnapshot(sectionId, switched);
         syncNavHighlight(sectionId);
@@ -3413,23 +3404,14 @@ public class MobileBrowseActivity extends MobileActivity
         updateSegment();
         if (isHomeChip(mCurrentSectionId)) {
             List<FeedStrip.Item> chips = new ArrayList<>();
-            if (mHomeChips == null) {
-                loadHomeChips();
-            }
+            // Keep this strip to stable topic sections; history-derived channel names
+            // are not YouTube's regional Home suggestions.
             long selected = mCurrentSectionId;
             for (int chip : HOME_CHIPS) {
                 BrowseSection section = findKnownSection(chip);
                 if (chip == MediaGroup.TYPE_HOME || section != null) {
                     chips.add(new FeedStrip.Item(chip, chip == MediaGroup.TYPE_HOME
                             ? getString(R.string.mobile_feed_all) : section.getTitle(), null, null));
-                }
-                // MEETUBE(issue #79): right after All, the account's own channels, then the topics
-                for (int i = 0; chip == MediaGroup.TYPE_HOME && mHomeChips != null && i < mHomeChips.size(); i++) {
-                    Video channel = mHomeChips.get(i);
-                    chips.add(new FeedStrip.Item(HOME_CHIP_ID + i, channel.getAuthor(), null, channel));
-                    if (channel == mHomeChip) {
-                        selected = HOME_CHIP_ID + i;
-                    }
                 }
             }
             mStrip.show(chips.size() > 1 && com.newtube.mobile.ui.common.HomeBar.chipsShown(this) ? FeedStrip.MODE_CHIPS : FeedStrip.MODE_NONE, chips, selected);
@@ -3522,9 +3504,6 @@ public class MobileBrowseActivity extends MobileActivity
             mAdapter.submitList(null);
             submitGrid();
             mContentGrid.scrollToPosition(0);
-        } else if (item.id >= HOME_CHIP_ID) { // MEETUBE(issue #79): a personal chip
-            mStrip.select(item.id);
-            loadHomeChip((Video) item.data);
         } else if (mHomeChip != null && item.id == mCurrentSectionId) {
             // the section's own chip from a personal one: its feed again, from its snapshot while the presenter refreshes
             clearSubsChannel();
@@ -3645,38 +3624,6 @@ public class MobileBrowseActivity extends MobileActivity
                     }
                 }),
                 error -> android.util.Log.w("MobileBrowse", "Subscribed channels: " + error));
-    }
-
-    private void loadHomeChips() {
-        if (mHomeChips == null) {
-            mHomeChips = new ArrayList<>(); // asked once per visit (refresh asks again); none until it answers
-        }
-        com.liskovsoft.sharedutils.rx.RxHelper.disposeActions(mHomeChipsAction);
-        mHomeChipsAction = com.liskovsoft.sharedutils.rx.RxHelper.execute(
-                com.liskovsoft.youtubeapi.service.YouTubeServiceManager.instance().getContentService().getHistoryObserve(),
-                group -> runOnUiThread(() -> {
-                    List<Video> chips = topChannels(VideoGroup.from(group).getVideos(), HOME_CHIPS_MAX);
-                    if (sameChannels(chips, mHomeChips)) {
-                        return; // the strip stays as it is
-                    }
-                    mHomeChips = chips;
-                    if (mHomeChip == null && isHomeChip(mCurrentSectionId) && !mYouShowing) {
-                        updateStrip();
-                    }
-                }),
-                error -> android.util.Log.w("MobileBrowse", "Home chips: " + error));
-    }
-
-    private static boolean sameChannels(List<Video> a, @Nullable List<Video> b) {
-        if (b == null || a.size() != b.size()) {
-            return false;
-        }
-        for (int i = 0; i < a.size(); i++) {
-            if (!java.util.Objects.equals(a.get(i).channelId, b.get(i).channelId)) {
-                return false;
-            }
-        }
-        return true;
     }
 
     /** The {@code max} channels with the most videos in {@code history}; a tie goes to the newer one. */
@@ -4281,7 +4228,6 @@ public class MobileBrowseActivity extends MobileActivity
         super.onResume();
         mPreview.schedule();
         mTopBar.syncMark(this);
-        syncMeeTuneHint(); // MEETUNE
         openShortcut(com.newtube.mobile.ui.common.AppShortcuts.take()); // MEETUBE(issue #378)
         // MEETUBE(nav style): Settings > Customization's style, size and spacing.
         mNavPill = null;
@@ -4693,7 +4639,7 @@ public class MobileBrowseActivity extends MobileActivity
         mNavHandler.removeCallbacks(mNavRebuild);
         mNavHandler.removeCallbacks(mRunwayCheck);
         com.liskovsoft.sharedutils.rx.RxHelper.disposeActions(mSubsAction, mSubsChannelsAction, mYouHistoryAction,
-                mHomeChipsAction, mSubsMenuAction);
+                mSubsMenuAction);
         cancelFeedSwap(); // NEWTUBE(feed-swap)
         mContentGrid.removeCallbacks(mRestoreItemAnimator);
         MiniPlayerBridge.unregisterMiniHost(this);
@@ -4917,7 +4863,6 @@ public class MobileBrowseActivity extends MobileActivity
             }
             mCurrentSectionId = section.getId();
             updateStrip();
-            syncMeeTuneHint();
             applyVideoLayout();
             paintCachedSnapshot(section.getId(), switched);
 

@@ -143,7 +143,11 @@ public final class NavTabs {
 
     /** MEETUBE(app label): Settings > Customization > App label - the name in the brand pill. */
     public static String brandLabel(Context context) {
-        return com.newtube.mobile.ui.common.BrandLabel.or(prefs(context).getString("brand_label", null),
+        String saved = prefs(context).getString("brand_label", null);
+        if (saved != null && (saved.equalsIgnoreCase("MeeTube") || saved.equalsIgnoreCase("MeeTune"))) {
+            saved = null;
+        }
+        return com.newtube.mobile.ui.common.BrandLabel.or(saved,
                 context.getString(com.liskovsoft.smartyoutubetv2.tv.R.string.app_name));
     }
 

@@ -202,16 +202,7 @@ public final class SettingsPages {
         for (SettingsRow row : rows) { // the top list stays minimal: names only, what is inside shows on the page
             row.summary = null;
         }
-        rows.add(SettingsRow.custom(context.getString(R.string.meetune_link_meetune), (parent, page) -> {
-            Context c = parent.getContext();
-            while (!(c instanceof android.app.Activity) && c instanceof android.content.ContextWrapper) {
-                c = ((android.content.ContextWrapper) c).getBaseContext();
-            }
-            android.app.Activity activity = (android.app.Activity) c;
-            return com.newtube.mobile.ui.meetune.MeeTune.switchLink(activity,
-                    activity.getString(R.string.meetune_link_meetune),
-                    v -> com.newtube.mobile.ui.meetune.MeeTune.open(activity));
-        }));
+        // Original MeeTune cross-promotion removed from the Tanzeelat settings page.
 
         return new Page(context.getString(R.string.header_settings), rows);
     }
@@ -282,7 +273,6 @@ public final class SettingsPages {
         rows.add(icon(R.drawable.ic_about_gavel, SettingsRow.action(context.getString(R.string.about_license),
                 context.getString(R.string.about_license_name),
                 page -> Utils.openLinkExt(page.requireContext(), context.getString(R.string.about_license_url)))));
-        rows.add(SettingsRow.custom(context.getString(R.string.mobile_about_tv_title), SettingsPages::tvTeaser));
 
         return new Page(context.getString(R.string.about_app, context.getString(R.string.app_name)), rows);
     }
@@ -322,13 +312,11 @@ public final class SettingsPages {
         Context context = parent.getContext();
         android.view.View card = android.view.LayoutInflater.from(context)
                 .inflate(R.layout.item_mobile_about_header, parent, false);
-        android.view.View.OnClickListener profile = v -> Utils.openLinkExt(context, context.getString(R.string.mobile_about_dev_url));
-        for (int id : new int[] {R.id.about_avatar, R.id.about_name, R.id.about_handle}) {
-            card.findViewById(id).setOnClickListener(profile);
-        }
+        card.findViewById(R.id.about_handle).setVisibility(android.view.View.GONE);
         card.findViewById(R.id.about_avatar).setContentDescription(context.getString(R.string.mobile_about_made_by,
                 context.getString(R.string.mobile_about_dev_name)));
-        card.findViewById(R.id.about_coffee).setOnClickListener(v -> CoffeeSheet.show(context));
+        card.findViewById(R.id.about_coffee).setVisibility(android.view.View.GONE);
+        card.findViewById(R.id.about_terminal_box).setVisibility(android.view.View.GONE);
         card.findViewById(R.id.about_star).setOnClickListener(v -> AboutShareRows.star(context));
         card.findViewById(R.id.about_share).setOnClickListener(v -> AboutShareRows.share(context));
         card.findViewById(R.id.about_log).setOnClickListener(v -> DiagnosticLog.share(context));
