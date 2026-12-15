@@ -4179,8 +4179,17 @@ public class MobileBrowseActivity extends MobileActivity
 
         List<BrowseSection> chosen = new ArrayList<>();
 
+        boolean youtubeMode = com.newtube.mobile.ui.common.YouTubeMode.isOn(this);
+        int firstTab = NavTabs.get(this, NavTabs.FIRST);
+        int secondTab = NavTabs.get(this, NavTabs.SECOND);
+        // In YouTube mode Shorts is a permanent primary destination, not an optional
+        // customization slot. Keep it visible even if old preferences replaced both slots.
+        if (youtubeMode && firstTab != MediaGroup.TYPE_SHORTS && secondTab != MediaGroup.TYPE_SHORTS) {
+            secondTab = firstTab == MediaGroup.TYPE_SHORTS ? NavTabs.NONE : firstTab;
+            firstTab = MediaGroup.TYPE_SHORTS;
+        }
         int[] ids = {NavTabs.showHome(this) ? MediaGroup.TYPE_HOME : NavTabs.NONE, // MEETUBE(issue #213)
-                NavTabs.get(this, NavTabs.FIRST), NavTabs.get(this, NavTabs.SECOND)};
+                firstTab, secondTab};
         for (int id : ids) {
             BrowseSection match = id == NavTabs.NONE ? null : findPreferredSection(enabledSections, chosen, id,
                     id == MediaGroup.TYPE_HOME ? R.string.header_home : 0);
