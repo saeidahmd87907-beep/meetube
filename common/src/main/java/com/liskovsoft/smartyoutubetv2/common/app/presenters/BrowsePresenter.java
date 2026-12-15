@@ -840,7 +840,9 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
      * cheap in-process computations and never had a network cost to skip.
      */
     private boolean isSectionFresh(BrowseSection section) {
-        if (section.getId() == MediaGroup.TYPE_HISTORY) {
+        // Shorts is a discovery feed: every visit should fetch a fresh batch rather than
+        // replay a five-minute-old page from the section snapshot.
+        if (section.getId() == MediaGroup.TYPE_HISTORY || section.getId() == MediaGroup.TYPE_SHORTS) {
             return false;
         }
 
