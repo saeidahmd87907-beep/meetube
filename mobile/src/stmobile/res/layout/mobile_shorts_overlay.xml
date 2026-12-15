@@ -95,6 +95,16 @@
             android:tint="@android:color/white" />
 
         <ImageButton
+            android:id="@+id/mobile_shorts_refresh"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/mobile_shorts_refresh"
+            android:padding="12dp"
+            android:src="@drawable/ic_menu_refresh"
+            android:tint="@android:color/white" />
+
+        <ImageButton
             android:id="@+id/mobile_shorts_mute"
             android:layout_width="48dp"
             android:layout_height="48dp"
